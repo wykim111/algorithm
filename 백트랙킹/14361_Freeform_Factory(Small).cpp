@@ -1,12 +1,15 @@
 /*
-    <백트래킹 - Subset, Permutation, BitMasking>
+            <백트래킹 - Subset, Permutation, BitMasking>
     1. 입력된 문자열에 대해 bitmasking으로 저장
     2. 부분집합 탐색
     void subset_go(int group_cnt, int dep, int money)
     {
         if(group_cnt == N)
         {
-            // 순열을 이용해서 최소 달러 카운트
+            if(permutation_go == true)
+            {
+                ans = min(ans, money);
+            }
 
             return;
         }
@@ -18,31 +21,36 @@
             return;
         }
 
+        if(group_cnt번째 작업자가 dep번째 기계를 조작할 수 있는 경우)
+        {
+            subset_go(group_cnt, dep+1, money)
+            return;
+        }
+
         if(group_cnt번째 작업자가 dep번째 기계를 조작할 수 없는 경우)
         {
             //dep번째 기계를 조작할 수 있도록 가르침
             worker[group_cnt] |= (1 << dep);
-            go(group_cnt, dep+1, money+1);
+            subset_go(group_cnt, dep+1, money+1);
             worker[group_cnt] &= ~(1 << dep); 
 
 
             //dep번째 기계를 조작할 수 있도록 가르치지 않음
-            go(group_cnt, dep+1, money);
+            subset_go(group_cnt, dep+1, money);
         
 
         }
 
-        //group_cnt번째 작업자가 dep번째 기계를 조작할 수 있는 경우
-        go(int group_cnt, dep, money)
+  
 
     }
 
-    3. 순열을 이용해서 최소 달러 카운트
-        3-1. 0부터 N-1까지의 작업자를 순회
-        3-2. 작업자가 조작할 수 있는 기계를 순열로 선택
-        3-3. 순열로 선택된 기계를 조작하는 데 필요한 달러 카운트를 부분집합으로 구성된 작업자 비트마스킹과 비교
-        3-4. 최소 달러 카운트 업데이트
-        3-5. 최소 달러 카운트 출력
+    3. 순열을 이용해서 최소 달러 카운트 (permutation_go)
+       3-1. 작업자 순열 탐색
+       3-2. 현재 작업자가 조작할 수 있는 기계 중 빈 기계가 있는 경우, 해당 기계를 할당, 하나라도 false 반환된 경우, false 반환
+       3-3. 현재 작업자가 조작할 수 있는 기계 중 아는 기계가 없는 경우, false 반환
+       3-4. 작업자 순열 탐색 결과 모든 할당이 완료된 경우, true 반환
+       3-5. 작업자 순열 탐색 결과 하나라도 할당이 완료되지 않은 경우, false 반환
 
 
 
